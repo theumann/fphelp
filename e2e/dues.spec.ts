@@ -33,7 +33,7 @@ test('pays a tied gameweek split, and holds back one still being captured', asyn
   await ownerPage.getByRole('tab', { name: 'Winnings' }).click()
   await expect(ownerPage).toHaveURL(/[?&]tab=winnings/)
 
-  const managers = ownerPage.getByRole('list', { name: 'Winnings by manager' })
+  const managers = ownerPage.getByRole('list', { name: 'Winnings by team manager' })
   const salah = managers.getByRole('listitem').filter({ hasText: 'Salah Bin Dover' })
   await expect(salah).toContainText('GW1')
   await expect(salah).toContainText('$7.50')

@@ -173,6 +173,14 @@ Two consequences worth knowing:
   discard a half-typed pot on a tab switch. Deep links (`/setup?tab=messages`) still work,
   which is how the e2e suite reaches the panels it tests.
 
+**A light/dark switch in the nav** (System / Light / Dark). Dark mode used to follow
+`prefers-color-scheme` and nothing else; it now keys off `data-theme` on `<html>`, set by an
+inline `<head>` script before first paint, so a stored choice does not flash. The choice is
+per browser (`localStorage`), not per account — the right theme depends on the screen, and
+co-owners share devices. It sits in the nav for now and moves into a settings menu once one
+exists. Next in this pass: per-league team colours, which the tokens were laid out for —
+a pair set over `--accent` on the league layout.
+
 One item is already assigned to this pass rather than left to Phase 5:
 
 - ✅ **Add and remove owners from Setup.** Sign-in is allowlist-based, so an owner exists

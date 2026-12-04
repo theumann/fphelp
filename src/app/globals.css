@@ -45,35 +45,60 @@
   --chat-bubble-foreground: #111b21;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #09090b;
-    --foreground: #ededed;
+/**
+ * Tailwind's `dark:` follows the same attribute as the tokens, not the media query, so the
+ * few components that still use it (the logo swap, the landing glow) obey the nav switch.
+ */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-    --surface: #121215;
-    --surface-muted: #1c1c20;
+/**
+ * Dark tokens, selected by `data-theme` on `<html>`.
+ *
+ * `src/lib/theme.ts` resolves that attribute from the nav switch, falling back to
+ * `prefers-color-scheme` when the choice is System — so this replaces the media query that
+ * used to sit here rather than adding to it. An inline script in the root layout sets it
+ * before first paint; without JavaScript it is absent and the page stays light, which costs
+ * nothing, since this app does not work without JavaScript.
+ *
+ * Not inside `@layer`: a layered rule loses to the unlayered light `:root` above whatever
+ * its specificity, and dark would silently never apply.
+ *
+ * `color-scheme` makes native controls (scrollbars, number spinners) follow the theme. It
+ * was never set while the theme followed the media query, so those stayed light in dark mode.
+ */
+:root {
+  color-scheme: light;
+}
 
-    --line: #27272a;
-    --line-strong: #3f3f46;
+:root[data-theme='dark'] {
+  color-scheme: dark;
 
-    --muted: #a1a1aa;
-    --faint: #71717a;
+  --background: #09090b;
+  --foreground: #ededed;
 
-    --accent: #7aa2f7;
-    --accent-foreground: #0b1020;
+  --surface: #121215;
+  --surface-muted: #1c1c20;
 
-    --danger: #fca5a5;
-    --danger-surface: #2a1416;
-    --success: #86efac;
-    --success-surface: #0f2418;
-    --warning: #fcd34d;
-    --warning-surface: #2a1f0a;
+  --line: #27272a;
+  --line-strong: #3f3f46;
 
-    --ring: #7aa2f7;
+  --muted: #a1a1aa;
+  --faint: #71717a;
 
-    --chat-bubble: #005c4b;
-    --chat-bubble-foreground: #e9edef;
-  }
+  --accent: #7aa2f7;
+  --accent-foreground: #0b1020;
+
+  --danger: #fca5a5;
+  --danger-surface: #2a1416;
+  --success: #86efac;
+  --success-surface: #0f2418;
+  --warning: #fcd34d;
+  --warning-surface: #2a1f0a;
+
+  --ring: #7aa2f7;
+
+  --chat-bubble: #005c4b;
+  --chat-bubble-foreground: #e9edef;
 }
 
 @theme inline {

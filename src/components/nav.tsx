@@ -6,6 +6,7 @@ import { useFormStatus } from 'react-dom'
 
 import { signOutAction } from '@/app/auth-actions'
 import { Logo } from '@/components/logo'
+import { ThemeSwitch } from '@/components/theme-switch'
 
 const LINKS = [
   { suffix: '/send', label: 'Compose' },
@@ -20,7 +21,7 @@ function SignOutButton() {
     <button
       type="submit"
       disabled={pending}
-      className="rounded-lg px-3 py-2 text-sm text-muted disabled:opacity-50"
+      className="rounded-lg px-2 py-2 text-sm text-muted disabled:opacity-50 sm:px-3"
     >
       {pending ? 'Signing out…' : 'Sign out'}
     </button>
@@ -63,7 +64,10 @@ export function Nav({ who, prefix = null }: { who?: string | null; prefix?: stri
        * an absolutely centred mark would sit on top of "Setup".
        */}
       <div className="mx-auto flex w-full max-w-xl items-center gap-1 p-2">
-        <div className="flex items-center gap-1">
+        {/* No gap and tighter link padding below `sm`: at 360px (Galaxy S10e) the default
+            spacing left the mark nearly touching "Setup" on one side and the theme icon on
+            the other. Desktop keeps the roomier spacing. */}
+        <div className="flex items-center sm:gap-1">
           {prefix
             ? LINKS.map(({ suffix, label }) => {
                 const href = `${prefix}${suffix}`
@@ -72,7 +76,7 @@ export function Nav({ who, prefix = null }: { who?: string | null; prefix?: stri
                     key={suffix}
                     href={href}
                     aria-current={pathname === href ? 'page' : undefined}
-                    className={`rounded-lg px-2.5 py-2 text-sm transition-colors sm:px-3 ${
+                    className={`rounded-lg px-2 py-2 text-sm transition-colors sm:px-3 ${
                       pathname === href
                         ? 'bg-accent font-medium text-accent-foreground'
                         : 'text-muted hover:bg-surface-muted hover:text-foreground'
@@ -95,11 +99,14 @@ export function Nav({ who, prefix = null }: { who?: string | null; prefix?: stri
           <Link href="/leagues" className="shrink-0 px-1" aria-label="FPheLp">
             {/* `h-auto` is required with the CSS width override, or next/image keeps the
                 intrinsic height attribute and the mark is squashed. */}
-            <Logo width={68} className="h-auto w-14 sm:w-[68px]" />
+            {/* `w-12` below `sm`: at 360px (Galaxy S10e) `w-14` left the mark a few pixels
+                from the Setup pill even after the links were tightened. */}
+            <Logo width={68} className="h-auto w-12 sm:w-[68px]" />
           </Link>
         </div>
 
         <div className="flex shrink-0 items-center justify-end">
+          <ThemeSwitch />
           {who ? (
             <form action={signOutAction} className="flex items-center gap-2">
               {/* Hidden on narrow screens: the phone is the primary device, and the centre

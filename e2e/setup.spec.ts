@@ -39,7 +39,7 @@ test('an owner sees the whole roster, across both collections and both pages', a
    * league, which is exactly how it would show up in a digest.
    */
   await expect(ownerPage.getByRole('banner').or(ownerPage.locator('header'))).toContainText(
-    '18 managers',
+    '18 team managers',
   )
   await expect(ownerPage.locator('header')).toContainText('38 gameweeks')
 

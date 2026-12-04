@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ThemeSync } from "@/components/theme-sync";
+import { THEME_SCRIPT } from "@/lib/theme";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -97,6 +99,9 @@ export const metadata: Metadata = {
  * `themeColor` follows the scheme, so the browser and iOS status bar match the page
  * instead of framing a dark app in a white bar. Values are `--background` from
  * globals.css; they have to be literals here, since this is read before any CSS is.
+ *
+ * This is only right while the theme follows the OS. When the nav switch overrides it,
+ * `ThemeSync` rewrites both tags to the chosen theme's colour (`THEME_COLORS`).
  */
 export const viewport: Viewport = {
   themeColor: [
@@ -122,8 +127,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${barlowCondensed.variable} h-full antialiased`}
+      // The inline script below sets `data-theme` before React hydrates, so `<html>` never
+      // matches what was rendered. This silences that one element only, not its children.
+      suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <head>
+        {/* Runs while the HTML is parsed, before first paint, so a stored dark theme
+            never flashes light. See `src/lib/theme.ts`. No CSP to allow it past — see
+            `next.config.ts`; adding one means giving this script a nonce. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className="flex min-h-full flex-col">
+        <ThemeSync />
+        {children}
+      </body>
     </html>
   );
 }

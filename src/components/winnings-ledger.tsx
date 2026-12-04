@@ -61,7 +61,7 @@ export function WinningsLedger({ ledger, names, currency, gameweekCount }: Props
           {capturing.length > 0 && (
             <Alert>
               {list(capturing)} is still being captured. Its winner appears once every
-              manager&apos;s score is in, usually within the hour.
+              team manager&apos;s score is in, usually within the hour.
             </Alert>
           )}
           {missing.length > 0 && (
@@ -75,7 +75,7 @@ export function WinningsLedger({ ledger, names, currency, gameweekCount }: Props
             <Alert>Set the pot in Setup to see what the paid places are worth.</Alert>
           )}
 
-          <ul className="flex flex-col divide-y divide-line" aria-label="Winnings by manager">
+          <ul className="flex flex-col divide-y divide-line" aria-label="Winnings by team manager">
             {ledger.managers.map((m) => (
               <ManagerRow key={m.entry} m={m} name={name(m.entry)} money={money} />
             ))}

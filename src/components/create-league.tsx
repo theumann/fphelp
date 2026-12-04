@@ -104,7 +104,7 @@ export function CreateLeague({ heading, hint }: { heading: string; hint?: string
               <span className="block font-medium">{found.name}</span>
               <span className="block text-xs">
                 FPL league {found.fplLeagueId} · {found.managers}{' '}
-                {found.managers === 1 ? 'manager' : 'managers'}
+                {found.managers === 1 ? 'team manager' : 'team managers'}
               </span>
             </Alert>
 
