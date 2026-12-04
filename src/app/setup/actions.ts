@@ -262,6 +262,6 @@ function describe(error: ReturnType<typeof validateSettings>[number]): string {
     case 'non-positive-percentage':
       return `Place ${error.rank} is worth 0% - remove it instead.`
     case 'more-places-than-managers':
-      return `${error.places} paid places but only ${error.managers} managers in the league.`
+      return `${error.places} paid places but only ${error.managers} team managers in the league.`
   }
 }

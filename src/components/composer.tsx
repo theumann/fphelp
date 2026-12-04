@@ -313,7 +313,7 @@ export function Composer({
       <header>
         <h1 className="heading text-[1.75rem]">{leagueName}</h1>
         <p className="text-sm text-muted">
-          Gameweek {stats.gameweek} · {stats.standings.length} managers
+          Gameweek {stats.gameweek} · {stats.standings.length} team managers
           {stats.pendingCount > 0 && ` · ${stats.pendingCount} not yet scored`}
         </p>
       </header>

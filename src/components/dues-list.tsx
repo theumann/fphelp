@@ -100,7 +100,7 @@ export function DuesList({
 
       <Card
         title="Who has paid"
-        hint="Tick a manager once their dues are in. Each tick saves straight away."
+        hint="Tick a team manager once their dues are in. Each tick saves straight away."
         aside={`${paidCount} of ${managers.length} paid`}
       >
         <ul className="flex flex-col divide-y divide-line">

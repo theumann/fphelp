@@ -180,7 +180,7 @@ export function RecipientsList({
           <div>
             <p className="text-sm text-muted">
               {recipients.length} {recipients.length === 1 ? 'address' : 'addresses'} for{' '}
-              {managerCount} managers.
+              {managerCount} team managers.
               {recipients.length < managerCount && ' Someone is likely missing.'}
             </p>
 

@@ -75,6 +75,8 @@ test.describe('dark', () => {
  */
 test.describe('nav', () => {
   for (const [name, width] of [
+    // 360px is the Galaxy S10e, and common across Android; 390px is iPhone 12–16.
+    ['phone-narrow', 360],
     ['phone', 390],
     ['desktop', 1280],
   ] as const) {

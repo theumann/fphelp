@@ -32,9 +32,12 @@ function lanOrigins(): string[] {
  * 2026-09-11, when production served nothing but `Server` and `x-powered-by`.
  *
  * **No Content-Security-Policy, deliberately.** A CSP's main job is mitigating XSS, and
- * the injection surface here is close to nil: React escapes everything, nothing uses
- * `dangerouslySetInnerHTML`, and the one place raw HTML is built by hand (`renderEmail`)
- * produces email, which no browser policy governs. Against that, a useful CSP on the App
+ * the injection surface here is close to nil: React escapes everything, the one use of
+ * `dangerouslySetInnerHTML` is the theme script in the root layout — a constant built from
+ * our own function (`THEME_SCRIPT` in `src/lib/theme.ts`), with no request data in it — and
+ * the one place raw HTML is built by hand (`renderEmail`) produces email, which no browser
+ * policy governs. Adding a CSP means giving that script the nonce too, or the stored theme
+ * silently stops applying before first paint. Against all that, a useful CSP on the App
  * Router needs a nonce threaded through middleware — and one shipped with `unsafe-inline`
  * instead would provide the appearance of protection and little else. There is also
  * something specific to test first: the composer's `whatsapp://send?text=` link is a

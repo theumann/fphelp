@@ -428,6 +428,6 @@ function describeError(error: ReturnType<typeof validateSettings>[number]): stri
     case 'non-positive-percentage':
       return `Place ${error.rank} is worth nothing - remove it instead.`
     case 'more-places-than-managers':
-      return `${error.places} paid places but only ${error.managers} managers.`
+      return `${error.places} paid places but only ${error.managers} team managers.`
   }
 }

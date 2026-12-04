@@ -55,7 +55,7 @@ export default async function SetupPage({
           subtitle={
             <>
               {standings.league.name} · FPL league {league.fplLeagueId} · {roster.length}{' '}
-              managers · {gameweekCount(bootstrap)} gameweeks
+              team managers · {gameweekCount(bootstrap)} gameweeks
             </>
           }
         />
