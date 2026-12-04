@@ -99,7 +99,9 @@ export function Nav({ who, prefix = null }: { who?: string | null; prefix?: stri
           <Link href="/leagues" className="shrink-0 px-1" aria-label="FPheLp">
             {/* `h-auto` is required with the CSS width override, or next/image keeps the
                 intrinsic height attribute and the mark is squashed. */}
-            <Logo width={68} className="h-auto w-14 sm:w-[68px]" />
+            {/* `w-12` below `sm`: at 360px (Galaxy S10e) `w-14` left the mark a few pixels
+                from the Setup pill even after the links were tightened. */}
+            <Logo width={68} className="h-auto w-12 sm:w-[68px]" />
           </Link>
         </div>
 
